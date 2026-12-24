@@ -1,0 +1,78 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Gravity Flip</title><link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxNiI+PHJlY3Qgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2IiByeD0iMyIgZmlsbD0iIzQ5MjY4YiIvPjxwYXRoIGZpbGw9IndoaXRlIiBkPSJNNCAyaDd2MWgydjJoMXY2aC0ydjJINHYtMkgyVjVoMVYzaDF6Ii8+PHBhdGggZmlsbD0iIzE2MTMzMiIgZD0iTTUgNWgxMHY2SDV6Ii8+PHBhdGggZmlsbD0iIzQ4ZWZmZiIgZD0iTTYgNmg4djNINnoiLz48cGF0aCBmaWxsPSJ3aGl0ZSIgZD0iTTcgNmgydjJIN3oiLz48cGF0aCBmaWxsPSIjZmY0MjU1IiBkPSJNMyAxMmgxMHYySDN6TTAgMTBoM3YySDB6Ii8+PC9zdmc+">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#100d29;color:white;font:bold 16px monospace;overflow:hidden;touch-action:none;user-select:none}canvas{position:absolute;width:100%;height:100%;image-rendering:pixelated}header,footer,main{position:fixed;display:flex;align-items:center}header{top:0;height:11%;width:92%;left:4%;gap:3vw}header div{display:grid;gap:3px;font-size:clamp(17px,3vh,28px)}small{font-size:13px;color:#bdb4ed;letter-spacing:2px}#best{color:#ffdf59}button{color:white;font:inherit;cursor:pointer;border:0;background:none}#pause{margin-left:auto;border:2px solid #757198;border-radius:9px;width:43px;height:43px;display:grid;place-items:center}#pause:hover{background:#453571}main{inset:13% 0;justify-content:center;flex-direction:column;pointer-events:none}#logo{width:min(63vw,82vh,800px);image-rendering:pixelated;filter:drop-shadow(0 6px #1b103c)}#play{pointer-events:auto;border:4px solid #211338;background:#ffdf52;color:#201337;box-shadow:inset 0 4px #fff290,inset 0 -6px #f89b33,0 5px #211338;border-radius:10px;font:bold clamp(17px,2.6vh,25px) monospace;padding:0 36px;height:clamp(48px,8vh,74px);margin-top:4vh;letter-spacing:2px}#play:hover{background:#fff087;transform:translateY(-2px)}footer{bottom:0;height:11%;justify-content:center;width:100%;color:#d7d2ef;font-size:clamp(14px,2vw,17px)}kbd{border:2px solid #827baa;border-bottom-width:4px;padding:4px 10px;border-radius:6px;color:white;font-size:14px;margin-right:10px}p{background:#211338;padding:8px 16px;margin:2vh 0 0}[hidden]{display:none!important}@media(max-aspect-ratio:1/1){#logo{width:90vw}header{gap:7vw}}
+aside{position:fixed;left:4%;top:14.5%;transform:translateY(50%);color:#ffdf59;font-size:16px;pointer-events:none}@media(max-width:480px){footer{justify-content:flex-start;padding-left:3%}aside{font-size:13px;left:3%}kbd{padding:3px;margin-right:5px}} </style>
+<canvas id=world></canvas><header><div><small>SCORE</small><span id=score>0000</span></div><div><small>BEST</small><span id=best></span></div><button id=pause aria-label="Full screen"><svg width="22" height="22" stroke="white" stroke-width="2.5" fill="none"><path d="M2 8V2H8M14 2H20V8M20 14V20H14M8 20H2V14"/></svg></button></header>
+<main id=menu><img id=logo alt="Gravity Flip"><p hidden id=result></p><button id=play>▶ PLAY</button></main><footer><kbd>SPACE</kbd> or tap to flip gravity</footer><aside>By Siva</aside>
+<script>
+const $=id=>document.getElementById(id),c=$('world'),g=c.getContext('2d'),menu=$('menu'),play=$('play'),pause=$('pause'),full=pause.innerHTML
+const glyph={G:[31,16,16,23,17,17,31],R:[30,17,17,30,20,18,17],A:[14,17,17,31,17,17,17],V:[17,17,17,17,17,10,4],I:[31,4,4,4,4,4,31],T:[31,4,4,4,4,4,4],Y:[17,17,10,4,4,4,4],F:[31,16,16,30,16,16,16],L:[16,16,16,16,16,16,31],P:[30,17,17,30,16,16,16],M:[17,27,21,17,17,17,17],E:[31,16,16,30,16,16,31],O:[14,17,17,17,17,17,14],U:[17,17,17,17,17,17,31],S:[31,16,16,31,1,1,31],D:[30,17,17,17,17,17,30]}
+function title(a,b){
+let t=document.createElement('canvas'),h=t.getContext('2d');t.width=186;t.height=85
+for(let layer of [3,2,1,0])for(let [word,size,y] of [[a,4,4],[b,5,42]]){
+let x=93-(word.length*6-1)*size/2|0
+for(let ch of word){glyph[ch].forEach((row,j)=>{for(let i=0;i<5;i++)if(row&16>>i){
+let d=layer>=2?3:0
+h.fillStyle=layer>=2?'#211038':layer?y==4?'#8771d8':'#ed6438':y==4?j<5?'white':'#d9dbff':j<5?'#ffe659':'#ffbf38'
+h.fillRect(x+i*size-d,y+(b?0:20)+j*size-d+(layer%2)*3,size+2*d,size+2*d)
+}});x+=6*size}}
+$('logo').src=t.toDataURL()}
+title('GRAVITY','FLIP')
+let W,H,X,B,Y=0,dir=1,state='ready',distance=0,points=0,record=0,spikes=[],last=0
+try{record=Number(localStorage.gravityFlipBest)||0}catch{}
+function scores(){for(let [id,v] of [['score',points],['best',record]])$(id).textContent=String(v).padStart(4,'0')}
+scores()
+function resize(){H=c.height=360;W=c.width=Math.max(160,Math.round(innerWidth/innerHeight*H));X=Math.floor(W*.17);B=309;if(state=='ready')reset()}
+function reset(){Y=B;dir=1;distance=points=0;spikes=[[W*.54,1,2],[W*.73,-1,2],[W*.88,1,3]];scores()}
+onresize=resize;resize()
+function rect(x,y,w,h,col){g.fillStyle=col;g.fillRect(Math.floor(x),Math.floor(y),w,h)}
+function rand(n){return Math.abs(Math.sin(n*452.76)*4773)%1}
+function scene(time){
+let sky=g.createLinearGradient(0,44,0,291);['#191345','#4c288d','#aa4ca6','#ff8c76'].forEach((v,i)=>sky.addColorStop(i/3,v));rect(0,0,W,H,sky)
+for(let i=0;i<W*.28;i++){let x=rand(i)*W,y=49+rand(i+77)*154;rect(x,y,1,1,'#ffdefb');if(i%11==0){rect(x-2,y,5,1,'#fecaff');rect(x,y-2,1,5,'#fecaff')}}
+let sx=W*.81,sy=202,r=Math.min(55,W*.135),gl=g.createRadialGradient(sx,sy,r*.6,sx,sy,r*2)
+gl.addColorStop(0,'#ff996bb0');gl.addColorStop(1,'#ff737300');rect(0,50,W,260,gl)
+for(let j=-Math.floor(r);j<r;j++){if(j>0&&j%7<2)continue;let dx=Math.sqrt(r*r-j*j)|0;rect(sx-dx,sy+j,dx*2,1,'rgb(255,'+Math.floor(194-55*j/r)+',118)')}
+for(let i=0;i<20;i++){let x=rand(i+23)*W,y=145+rand(i+13)*90;for(let k=0;k<5;k++)rect(x+k*9,y-k%3*3,12+rand(i+k)*35,3,'#ffb4ba43')}
+for(let l=0;l<3;l++){let off=distance*(l+1)*.085
+for(let i=Math.floor(off/24)-1;i<(W+off)/24;i++){
+let n=i+100*l,x=i*24-off,y=254+l*21-rand(n)*68,w=15+Math.floor(rand(n+8)*17),col=['#87408e','#502c79','#281c56'][l]
+rect(x,y,w,130,col);rect(x+4,y-5,w/2,6,col);if(rand(n)>0.68){rect(x+6,y-21,1,19,col);rect(x+6,y-22,2,2,'#ffa5ba')}
+for(let a=3;a<w-3;a+=5)for(let b=5;b<310-y;b+=7)if(rand(n+a*b)>.69)rect(x+a,y+b,2,3,l==2?'#9565cb':'#ffa0bf80')
+}}
+for(let d of [1,-1]){
+g.save();g.translate(0,d==1?309:51);g.scale(1,d)
+rect(0,0,W,51,'#100d29');rect(0,0,W,11,'#423874');rect(0,0,W,3,'#78fff7');rect(0,3,W,2,'#258dba')
+for(let i=-distance%32;i<W;i+=32){rect(i,5,2,7,'#171038');rect(i+5,7,17,2,'#605697')}
+for(let [x,s,count] of spikes)if(s==d)for(let k=0;k<count;k++)for(let j=0;j<18;j++){let a=Math.floor(j/2);rect(x+k*18+8-a,j-18,2*a+2,1,'#ff325e');rect(x+k*18+8-a,j-18,2,1,'#fff2e8');rect(x+k*18+9,j-18,a+1,1,'#af194f')}
+g.restore()}
+g.save();g.translate(X,Y);g.scale(1,dir)
+let step=Math.sin(time/75)*3|0
+for(let i=0;i<9;i++)rect(-9-i*3,-17+Math.sin(i+time/120)*2,4,4,i>5?'#ff923b':'#ff4549')
+rect(-10,-29,19,15,'#191436');rect(-7,-31,13,3,'#191436');rect(-8,-27,15,12,'white');rect(-6,-29,11,3,'white');rect(-4,-26,14,9,'#151937');rect(0,-24,8,4,'#45edff');rect(1,-24,3,2,'white')
+rect(-8,-15,14,11,'#191436');rect(-6,-13,10,8,'#fafaff');rect(-9,-16,15,4,'#ff394e');rect(-10,-11,5,6,'#a1a4fb')
+for(let d of [1,-1]){rect(-4+d*step,-6,5,6,'#211638');rect(-3+d*step,-4,5,3,'#fff')}
+g.restore()}
+function stop(dead){state=dead?'dead':'paused';menu.hidden=false;title(dead?'GAME':'PAUSED',dead?'OVER':'');play.textContent=dead?'↻ RETRY':'▶ RESUME';$('result').hidden=false;$('result').textContent='Score '+points+' · Best '+record;pause.innerHTML=dead?full:'▶';pause.ariaLabel=dead?'Full screen':'Resume'}
+function action(){
+if(state=='run'){dir*=-1;return}
+if(state!='paused'){reset();spikes=[[W*.85,1,2]]}
+state='run';menu.hidden=true;pause.textContent='Ⅱ';pause.ariaLabel='Pause'}
+play.onclick=action;c.onpointerdown=action
+pause.onclick=()=>{if(state=='run')stop(false);else if(state=='paused')action();else if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.()}
+onkeydown=e=>{if(e.code=='Space'||e.code=='ArrowUp'){e.preventDefault();if(!e.repeat)action()}if(e.code=='Escape'&&state=='run')stop(false)}
+onblur=()=>{if(state=='run')stop(false)}
+function update(dt){
+let speed=Math.min(W*.52,260)*(1+Math.min(points*.025,.65)),delta=speed*dt
+distance+=delta;Y=Math.max(51,Math.min(B,Y+dir*dt*680))
+let low=dir==1?Y:Y+29,high=dir==1?Y-29:Y
+for(let o of spikes){o[0]-=delta;let [x,d,n]=o
+for(let k=0;k<n;k++){let height=18-2*Math.max(0,Math.abs(X-x-k*18-9)-7)
+if(height>0&&(d==1?low>B-height:high<51+height)){stop(true);return}}
+if(!o[3]&&x+n*18<X-9){o[3]=true;points++;if(points>record){record=points;try{localStorage.gravityFlipBest=record}catch{}}scores()}}
+let tail=spikes.at(-1)
+if(tail[0]<W)spikes.push([tail[0]+tail[2]*18+speed*(.85+Math.random()*.42),Math.random()<.78?-tail[1]:tail[1],1+Math.floor(Math.random()*3)])
+if(spikes[0][0]<-60)spikes.shift()}
+function frame(t){let dt=Math.min(.05,(t-last)/1000);last=t;if(state=='run'||state=='ready'){for(;dt>0&&state=='run';dt-=.005)update(Math.min(dt,.005));scene(t)}requestAnimationFrame(frame)}
+requestAnimationFrame(frame)
+</script></html>
